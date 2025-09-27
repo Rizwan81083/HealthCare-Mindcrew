@@ -1,0 +1,298 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --toast-bg: #ffffff;
+    --toast-color: #171717;
+    --shadow-color: 14 165 233;
+  }
+
+  .dark {
+    --toast-bg: #262626;
+    --toast-color: #fafafa;
+    --shadow-color: 56 189 248;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-gradient-to-br from-neutral-50 via-white to-brand-50/30 dark:from-neutral-950 dark:via-neutral-900 dark:to-brand-950/50 text-neutral-900 dark:text-neutral-100 transition-all duration-300;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-neutral-100 dark:bg-neutral-800;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-neutral-300 dark:bg-neutral-600 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-neutral-400 dark:bg-neutral-500;
+  }
+}
+
+@layer components {
+  /* New Button System */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium rounded-2xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed active:scale-95;
+  }
+
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-brand-600 to-brand-700 text-white shadow-brand hover:from-brand-700 hover:to-brand-800 hover:shadow-medium focus:ring-brand-500;
+  }
+
+  .btn-secondary {
+    @apply btn bg-white dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200 border border-neutral-200 dark:border-neutral-700 shadow-soft hover:shadow-medium hover:border-neutral-300 dark:hover:border-neutral-600 focus:ring-neutral-500;
+  }
+
+  .btn-success {
+    @apply btn bg-gradient-to-r from-success-600 to-success-700 text-white shadow-soft hover:shadow-medium focus:ring-success-500;
+  }
+
+  .btn-warning {
+    @apply btn bg-gradient-to-r from-warning-500 to-warning-600 text-white shadow-soft hover:shadow-medium focus:ring-warning-500;
+  }
+
+  .btn-error {
+    @apply btn bg-gradient-to-r from-error-600 to-error-700 text-white shadow-soft hover:shadow-medium focus:ring-error-500;
+  }
+
+  .btn-coral {
+    @apply btn bg-gradient-to-r from-coral-500 to-coral-600 text-white shadow-coral hover:shadow-medium focus:ring-coral-500;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 focus:ring-neutral-500;
+  }
+
+  /* Card System */
+  .card {
+    @apply bg-white/80 dark:bg-neutral-900/80 backdrop-blur-xl rounded-3xl border border-neutral-200/60 dark:border-neutral-800/60 shadow-soft transition-all duration-300 hover:shadow-medium;
+  }
+
+  .card-flat {
+    @apply bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 shadow-soft;
+  }
+
+  .card-elevated {
+    @apply bg-white dark:bg-neutral-900 rounded-3xl shadow-medium border-0;
+  }
+
+  .card-glass {
+    @apply bg-white/40 dark:bg-neutral-900/40 backdrop-blur-2xl rounded-3xl border border-white/20 dark:border-neutral-700/20 shadow-soft;
+  }
+
+  .card-header {
+    @apply px-8 py-6 border-b border-neutral-200/60 dark:border-neutral-800/60;
+  }
+
+  .card-body {
+    @apply px-8 py-6;
+  }
+
+  .card-footer {
+    @apply px-8 py-6 border-t border-neutral-200/60 dark:border-neutral-800/60 bg-neutral-50/50 dark:bg-neutral-800/50 rounded-b-3xl;
+  }
+
+  /* Input System */
+  .input {
+    @apply block w-full px-4 py-3 text-base rounded-2xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 placeholder-neutral-500 dark:placeholder-neutral-400 shadow-soft focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:shadow-brand transition-all duration-200;
+  }
+
+  .input-error {
+    @apply input border-error-300 dark:border-error-600 focus:border-error-500 focus:ring-error-500/20;
+  }
+
+  .input-lg {
+    @apply input px-6 py-4 text-lg;
+  }
+
+  .input-sm {
+    @apply input px-3 py-2 text-sm;
+  }
+
+  /* Badge System */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full;
+  }
+
+  .badge-brand {
+    @apply badge bg-brand-100 text-brand-800 dark:bg-brand-900/30 dark:text-brand-300;
+  }
+
+  .badge-success {
+    @apply badge bg-success-100 text-success-800 dark:bg-success-900/30 dark:text-success-300;
+  }
+
+  .badge-warning {
+    @apply badge bg-warning-100 text-warning-800 dark:bg-warning-900/30 dark:text-warning-300;
+  }
+
+  .badge-error {
+    @apply badge bg-error-100 text-error-800 dark:bg-error-900/30 dark:text-error-300;
+  }
+
+  .badge-coral {
+    @apply badge bg-coral-100 text-coral-800 dark:bg-coral-900/30 dark:text-coral-300;
+  }
+
+  .badge-neutral {
+    @apply badge bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-300;
+  }
+
+  /* Health Severity Indicators */
+  .severity-1, .severity-2 {
+    @apply text-success-700 bg-success-100 dark:bg-success-900/30 dark:text-success-300 border border-success-200 dark:border-success-800/50;
+  }
+
+  .severity-3, .severity-4, .severity-5 {
+    @apply text-warning-700 bg-warning-100 dark:bg-warning-900/30 dark:text-warning-300 border border-warning-200 dark:border-warning-800/50;
+  }
+
+  .severity-6, .severity-7 {
+    @apply text-coral-700 bg-coral-100 dark:bg-coral-900/30 dark:text-coral-300 border border-coral-200 dark:border-coral-800/50;
+  }
+
+  .severity-8, .severity-9, .severity-10 {
+    @apply text-error-700 bg-error-100 dark:bg-error-900/30 dark:text-error-300 border border-error-200 dark:border-error-800/50;
+  }
+
+  /* Health Status Indicators */
+  .status-active {
+    @apply text-coral-700 bg-coral-100 dark:bg-coral-900/30 dark:text-coral-300 border border-coral-200 dark:border-coral-800/50;
+  }
+
+  .status-improving {
+    @apply text-success-700 bg-success-100 dark:bg-success-900/30 dark:text-success-300 border border-success-200 dark:border-success-800/50;
+  }
+
+  .status-resolved {
+    @apply text-sage-700 bg-sage-100 dark:bg-sage-900/30 dark:text-sage-300 border border-sage-200 dark:border-sage-800/50;
+  }
+
+  .status-worsening {
+    @apply text-error-700 bg-error-100 dark:bg-error-900/30 dark:text-error-300 border border-error-200 dark:border-error-800/50;
+  }
+
+  /* Loading States */
+  .spinner {
+    @apply animate-spin rounded-full border-2 border-neutral-200 border-t-brand-600;
+  }
+
+  .skeleton {
+    @apply animate-pulse bg-gradient-to-r from-neutral-200 via-neutral-100 to-neutral-200 dark:from-neutral-800 dark:via-neutral-700 dark:to-neutral-800 rounded-2xl;
+  }
+
+  /* Interactive Elements */
+  .interactive {
+    @apply transition-all duration-200 hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .clickable {
+    @apply cursor-pointer transition-all duration-200 hover:shadow-medium active:scale-[0.98];
+  }
+}
+
+@layer utilities {
+  /* Text Gradients */
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-600 via-brand-500 to-coral-500 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-coral {
+    @apply bg-gradient-to-r from-coral-500 to-coral-600 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-sage {
+    @apply bg-gradient-to-r from-sage-600 to-sage-700 bg-clip-text text-transparent;
+  }
+
+  /* Background Gradients */
+  .bg-gradient-ocean {
+    @apply bg-gradient-to-br from-brand-500 via-brand-600 to-brand-700;
+  }
+
+  .bg-gradient-sunset {
+    @apply bg-gradient-to-br from-coral-500 via-coral-600 to-coral-700;
+  }
+
+  .bg-gradient-nature {
+    @apply bg-gradient-to-br from-sage-500 via-sage-600 to-sage-700;
+  }
+
+  .bg-gradient-health {
+    @apply bg-gradient-to-br from-success-500 via-success-600 to-success-700;
+  }
+
+  /* Glass Effects */
+  .glass {
+    @apply bg-white/20 dark:bg-neutral-900/20 backdrop-blur-xl border border-white/30 dark:border-neutral-700/30;
+  }
+
+  .glass-strong {
+    @apply bg-white/40 dark:bg-neutral-900/40 backdrop-blur-2xl border border-white/50 dark:border-neutral-700/50;
+  }
+
+  /* Animations */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out;
+  }
+
+  /* Layout Utilities */
+  .container-fluid {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .container-narrow {
+    @apply max-w-4xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .container-tight {
+    @apply max-w-2xl mx-auto px-4 sm:px-6;
+  }
+
+  /* Spacing System */
+  .space-y-fluid > :not([hidden]) ~ :not([hidden]) {
+    margin-top: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  .gap-fluid {
+    gap: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  /* Focus States */
+  .focus-brand {
+    @apply focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:focus:ring-offset-neutral-900;
+  }
+
+  .focus-coral {
+    @apply focus:outline-none focus:ring-2 focus:ring-coral-500 focus:ring-offset-2 dark:focus:ring-offset-neutral-900;
+  }
+}
